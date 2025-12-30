@@ -19,6 +19,8 @@ type WorkItem = BaseItem & {
 
 type EducationItem = BaseItem & {
   type: "education";
+  location: string;
+  score: string;
 };
 
 type TimelineItemType = WorkItem | EducationItem;
@@ -28,14 +30,15 @@ const experiences: WorkItem[] = [
   {
     type: "work",
     title: "Software Developer",
-    organization: "CS Infocomm",
+    organization: "CS Infocomm Pvt. Ltd.",
     period: "May 2023 – Present",
-    location: "Mumbai, India",
+    location: "Mumbai, Maharashtra, India",
     description: [
-      "Designed and developed scalable web applications using ASP.NET MVC, React, Next.js, and SQL Server",
-      "Handled complete project lifecycle from requirement analysis to deployment",
-      "Collaborated with clients to deliver customized business solutions",
-      "Resolved production bugs and improved application reliability",
+      "Designed, developed, and deployed multiple full-stack web applications using ASP.NET MVC and React.js.",
+      "Integrated Genesys APIs to automate call workflows and enhance customer support efficiency.",
+      "Improved application and API performance by optimizing database queries and frontend state management.",
+      "Built, tested, and documented RESTful APIs using Postman and Swagger to ensure seamless integrations.",
+      "Deployed and maintained applications on IIS, collaborating with cross-functional teams to deliver secure, high-quality solutions on time.",
     ],
   },
 ];
@@ -43,13 +46,14 @@ const experiences: WorkItem[] = [
 const education: EducationItem[] = [
   {
     type: "education",
-    title: "B.E. in Computer Engineering",
-    organization: "Xavier Institute of Engineering",
+    title: "B.E. in Information Technology",
+    organization: "Vidyalankar Institute of Technology",
     period: "2019 – 2023",
+    location: "Mumbai, Maharashtra, India",
+    score: "9.3/10",
     description: [
-      "CGPA: 9.3",
-      "Published IEEE research paper",
-      "Active member of NSS and college drama team",
+      "Strong foundation in Data Structures, Algorithms, DBMS, Operating Systems, and Software Engineering.",
+      "Completed academic projects in web development, databases, and application design.",
     ],
   },
 ];
@@ -111,7 +115,7 @@ function TimelineItem({
       <motion.div
         whileHover={{ scale: 1.02, y: -4 }}
         transition={{ type: "spring", stiffness: 200, damping: 18 }}
-        className="w-full md:w-[700px] glass rounded-xl p-6 hover:shadow-[0_0_40px_rgba(99,102,241,0.15)] transition-all duration-300"
+        className="w-full md:w-[1000px] glass rounded-xl p-6 hover:shadow-[0_0_40px_rgba(99,102,241,0.15)] transition-all duration-300"
       >
         <div className="flex items-center justify-center gap-3 mb-3">
           <div className={`p-2 rounded-lg ${badgeColor}`}>
@@ -127,10 +131,12 @@ function TimelineItem({
 
         <div className="flex items-center justify-center gap-2 text-xs text-muted-foreground mb-4">
           <span>{item.period}</span>
-          {item.type === "work" && (
+          <span>•</span>
+          <span>{item.location}</span>
+          {item.type === "education" && (
             <>
               <span>•</span>
-              <span>{item.location}</span>
+              <span>{item.score}</span>
             </>
           )}
         </div>

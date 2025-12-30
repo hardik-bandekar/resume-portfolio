@@ -1,174 +1,181 @@
-import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
-import { useRef, useState } from "react";
-import { ExternalLink, Github, Building2, Users, Layers } from "lucide-react";
+"use client";
 
-import { Button } from "../ui/button";
+import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Building2,
+  Users,
+  Layers,
+} from "lucide-react";
 import { Badge } from "../ui/badge";
 
+/* ======================= CONSTANTS ======================= */
+const CARD_WIDTH = 500; // must match card width
+const GAP = 40; // gap-10 = 40px
+
+/* ======================= DATA ======================= */
 const projects = [
   {
-    title: "Knowledge Management System (KMS)",
-    client: "State Bank of India",
+    title: "Knowledge Management System",
+    client: "State Bank of India (SBI)",
     description:
-      "Developed a full-stack web application for SBI to centrally manage bank circulars and notifications. Implemented role-based access control and advanced search functionality.",
-    role: "Full-Stack Developer",
-    technologies: [
-      "ASP.NET MVC",
-      "C#",
-      "Entity Framework",
-      "SQL Server",
-      "JavaScript",
-      "Bootstrap",
-    ],
+      "Developed the frontend of SBI’s internal Knowledge Management System, enabling secure, role-based access to organizational knowledge and performance data.",
+    role: "LeadFrontend Developer",
+    technologies: ["NextJS", "Typescript", "Tailwind CSS"],
     highlights: [
-      "Centralized document management for 20,000+ employees",
-      "Role-based access for different banking departments",
-      "Advanced search with filtering capabilities",
+      "Built role-based React.js modules with secure access control.",
+      "Implemented User Management, PKT Assessment, and Reports with API integration.",
+      "Optimized component rendering and state management for better performance and UX.",
     ],
     color: "from-primary to-accent",
   },
   {
-    title: "Billing & Invoice System",
+    title: "Billing System",
     client: "The Executive Center",
     description:
-      "Built a comprehensive billing system for managing client invoices, payment tracking, and financial reporting. Integrated with multiple payment gateways.",
-    role: "Lead Developer",
+      "Developed a secure, full-stack Billing System to manage invoices, users, and transactions efficiently.",
+    role: "Full Stack Developer",
     technologies: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "PostgreSQL",
-      "Tailwind CSS",
-      "REST APIs",
+      "C#",
+      "ASP.NET MVC",
+      "SQL Server",
+      "HTML/CSS",
+      "JavaScript",
+      "Bootstrap",
     ],
     highlights: [
-      "Automated invoice generation and delivery",
-      "Real-time payment status tracking",
-      "Multi-currency support for international clients",
+      "Built end-to-end solution using ASP.NET MVC and SQL Server, including core billing workflows.",
+      "Developed RESTful APIs with role-based authentication to ensure secure data access.",
+      "Improved UI/UX and responsiveness for faster and more efficient billing operations.",
     ],
     color: "from-secondary to-neon-blue",
   },
   {
-    title: "Genesys Cloud CRM Integration",
-    client: "Pure Health UAE",
+    title: "Genesys Cloud Integrated CRM",
+    client: "Pure Health - UAE",
     description:
-      "Integrated Genesys Cloud contact center solution with existing healthcare CRM. Enabled real-time patient interaction tracking and analytics dashboard.",
-    role: "Integration Specialist",
+      "Developed a CRM system integrated with Genesys Cloud to streamline client interactions and call handling.",
+    role: "Full Stack Developer",
     technologies: [
-      "React.js",
-      "ASP.NET Core",
-      "Genesys SDK",
-      "Azure",
-      "WebSockets",
-      "REST APIs",
+      "C#",
+      "ASP.NET MVC",
+      "SQL Server",
+      "Genesys Cloud APIs,",
+      "JavaScript",
+      "HTML/CSS",
+      "Bootstrap",
     ],
     highlights: [
-      "Real-time call monitoring dashboard",
-      "Patient interaction history integration",
-      "Analytics and reporting module",
+      "Integrated real-time Genesys Cloud call events to auto-display customer details during active calls.",
+      "Automated CRM screen pop-ups to improve agent workflow efficiency and reduce manual effort.",
+      "Optimized SQL queries to enhance data retrieval performance.",
     ],
     color: "from-accent to-neon-cyan",
   },
+  {
+    title: "Embedded CRM",
+    client: "TAJ Ask Me Anything (AMA)",
+    description:
+      "Developed and designed an embedded CRM for call center receptionists to capture client details and manage follow-up interactions efficiently.",
+    role: "Full Stack Developer",
+    technologies: ["C#", "ASP.NET Core", "REST APIs", "SQL Server", "ReactJS"],
+    highlights: [
+      "Built a receptionist-facing CRM to capture and manage client interaction data.",
+      "Implemented follow-up listing to track and manage pending client callbacks.",
+      "Developed secure REST APIs and integrated them with a responsive React.js frontend.",
+    ],
+    color: "from-secondary to-neon-blue",
+  },
+  {
+    title: "Genesys IVR & Customer Status APIs",
+    client: "Al Babtain Group - Kuwait",
+    description:
+      "Developed RESTful APIs integrated with Genesys Cloud IVR to fetch real-time customer status and enhance call flow intelligence.",
+    role: "Backend Developer",
+    technologies: [
+      "Genesys Cloud API",
+      "C#",
+      "ASP.NET REST APIs",
+      "SQL Server",
+    ],
+    highlights: [
+      "Developed RESTful APIs to integrate with Genesys IVR workflows.",
+      "Fetched real-time customer status using Genesys Cloud APIs.",
+      "Improved IVR decision-making and customer routing efficiency.",
+      "Designed and optimized SQL queries for fast customer data retrieval.",
+    ],
+    color: "from-secondary to-neon-blue",
+  },
+  {
+    title: "SBI LAMS Dashboard",
+    client: "State Bank of India (SBI)",
+    description:
+      "Designed and developed user-friendly dashboard interfaces for the SBI LAMS system to visualize operational and performance data effectively.",
+    role: "Frontend Developer",
+    technologies: ["ReactJS", "Bootstrap", "JavaScript", "HTML/CSS"],
+    highlights: [
+      "Developed responsive user interfaces for LAMS dashboards.",
+      "Implemented data-driven UI components using ReactJS.",
+      "Used Bootstrap to ensure consistent design and mobile responsiveness.",
+      "Improved dashboard usability for better data visibility and navigation.",
+    ],
+    color: "from-primary to-neon-blue",
+  },
 ];
 
+/* ======================= CARD ======================= */
 function ProjectCard({
   project,
-  index,
+  active,
 }: {
   project: (typeof projects)[0];
-  index: number;
+  active: boolean;
 }) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-50px" });
-  const [isHovered, setIsHovered] = useState(false);
-
   return (
     <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 50 }}
-      animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.6, delay: index * 0.2 }}
-      className="relative group"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+      animate={{
+        scale: active ? 1 : 0.85,
+        opacity: active ? 1 : 0.45,
+      }}
+      transition={{ type: "spring", stiffness: 260, damping: 25 }}
+      className="relative w-[500px] h-[450px] flex-shrink-0"
     >
-      {/* Gradient border effect */}
+      {/* Glow */}
       <div
-        className={`absolute inset-0 bg-gradient-to-r ${project.color} rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-xl`}
+        className={`absolute inset-0 bg-gradient-to-r ${project.color} blur-2xl rounded-2xl opacity-30`}
       />
 
-      <div className="relative glass rounded-2xl p-6 md:p-8 h-full hover:border-primary/50 transition-all duration-300">
-        {/* Header */}
-        <div className="flex items-start justify-between mb-4">
-          <div>
-            <h3 className="font-display text-xl md:text-2xl font-bold text-foreground mb-2 group-hover:gradient-text transition-all duration-300">
-              {project.title}
-            </h3>
-            <div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <Building2 className="h-4 w-4" />
-              <span>{project.client}</span>
-            </div>
-          </div>
-          {/* <div className="flex gap-2">
-            <Button
-              size="icon"
-              variant="ghost"
-              className="h-9 w-9 rounded-full hover:bg-primary/10 hover:text-primary"
-            >
-              <Github className="h-4 w-4" />
-            </Button>
-            <Button
-              size="icon"
-              variant="ghost"
-              className="h-9 w-9 rounded-full hover:bg-primary/10 hover:text-primary"
-            >
-              <ExternalLink className="h-4 w-4" />
-            </Button>
-          </div> */}
+      <div className="relative glass rounded-2xl p-6 h-full">
+        <h3 className="text-xl font-bold mb-4">{project.title}</h3>
+
+        <div className="flex items-center gap-2 text-sm text-muted-foreground mb-1">
+          <Building2 className="h-4 w-4" />
+          {project.client}
         </div>
 
-        {/* Role badge */}
-        <div className="flex items-center gap-2 mb-4">
-          <Users className="h-4 w-4 text-primary" />
-          <span className="text-sm font-medium text-primary">
-            {project.role}
-          </span>
+        <div className="flex items-center gap-2 mb-4 text-primary">
+          <Users className="h-4 w-4" />
+          <span className="text-sm font-medium">{project.role}</span>
         </div>
 
-        {/* Description */}
-        <p className="text-muted-foreground mb-6 leading-relaxed">
-          {project.description}
-        </p>
+        <p className="text-muted-foreground mb-4">{project.description}</p>
 
-        {/* Highlights */}
-        <div className="space-y-2 mb-6">
-          {project.highlights.map((highlight, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, x: -10 }}
-              animate={
-                isHovered ? { opacity: 1, x: 0 } : { opacity: 0.7, x: 0 }
-              }
-              transition={{ duration: 0.3, delay: i * 0.1 }}
-              className="flex items-start gap-2 text-sm"
-            >
-              <div className="w-1.5 h-1.5 rounded-full bg-gradient-to-r from-primary to-secondary mt-2" />
-              <span className="text-muted-foreground">{highlight}</span>
-            </motion.div>
+        <ul className="space-y-2 mb-6">
+          {project.highlights.map((h, i) => (
+            <li key={i} className="text-sm text-muted-foreground flex gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-primary mt-2" />
+              {h}
+            </li>
           ))}
-        </div>
+        </ul>
 
-        {/* Technologies */}
-        <div className="flex items-center gap-2 flex-wrap">
+        <div className="flex flex-wrap gap-2 mt-auto">
           <Layers className="h-4 w-4 text-secondary" />
-          {project.technologies.map((tech) => (
-            <Badge
-              key={tech}
-              variant="secondary"
-              className="bg-muted/50 text-muted-foreground hover:bg-primary/20 hover:text-primary transition-colors text-xs"
-            >
-              {tech}
+          {project.technologies.map((t) => (
+            <Badge key={t} variant="secondary" className="text-xs">
+              {t}
             </Badge>
           ))}
         </div>
@@ -177,41 +184,96 @@ function ProjectCard({
   );
 }
 
+/* ======================= SECTION ======================= */
 export default function ProjectsSection() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  /* Detect active card on scroll */
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    const onScroll = () => {
+      const scrollLeft = container.scrollLeft;
+      const index = Math.round(scrollLeft / (CARD_WIDTH + GAP));
+      setActiveIndex(index);
+    };
+
+    container.addEventListener("scroll", onScroll);
+    return () => container.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const scrollTo = (i: number) => {
+    containerRef.current?.scrollTo({
+      left: i * (CARD_WIDTH + GAP),
+      behavior: "smooth",
+    });
+  };
 
   return (
-    <section
-      id="projects"
-      className="py-24 relative overflow-hidden bg-muted/20"
-    >
-      {/* Background decorations */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-secondary/5 rounded-full blur-3xl" />
+    <section id="projects" className="py-24 overflow-hidden">
+      <div className="text-center mb-12">
+        <h2 className="text-4xl font-bold mb-4">
+          Featured <span className="gradient-text">Projects</span>
+        </h2>
+        <p className="text-muted-foreground">
+          A curated selection of my professional work
+        </p>
+        <div className="w-24 h-1 bg-gradient-to-r from-primary via-accent to-secondary mx-auto rounded-full mt-4" />
+      </div>
 
-      <div className="container mx-auto px-4" ref={ref}>
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+      <div className="relative">
+        {/* Left */}
+        <button
+          onClick={() => scrollTo(activeIndex - 1)}
+          disabled={activeIndex === 0}
+          className="absolute left-4 top-1/2 -translate-y-1/2 z-10 p-3 rounded-full bg-background/70 disabled:opacity-40"
         >
-          <h2 className="font-display text-4xl md:text-5xl font-bold mb-4">
-            Featured <span className="gradient-text">Projects</span>
-          </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            A showcase of impactful projects I've contributed to, demonstrating
-            my expertise in full-stack development
-          </p>
-          <div className="w-24 h-1 bg-gradient-to-r from-primary via-accent to-secondary mx-auto rounded-full mt-4" />
-        </motion.div>
+          <ChevronLeft />
+        </button>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projects.map((project, index) => (
-            <ProjectCard key={project.title} project={project} index={index} />
+        {/* Scroll Area */}
+        <div
+          ref={containerRef}
+          className="flex gap-10 overflow-x-auto snap-x snap-mandatory scroll-smooth px-[calc(50%-250px)] no-scrollbar"
+        >
+          {projects.map((project, i) => (
+            <motion.div
+              key={project.title}
+              className="snap-center flex-shrink-0"
+              animate={{
+                scale: i === activeIndex ? 1 : 0.85,
+                opacity: i === activeIndex ? 1 : 0.45,
+              }}
+              transition={{ type: "spring", stiffness: 260, damping: 30 }}
+            >
+              <ProjectCard project={project} active={i === activeIndex} />
+            </motion.div>
           ))}
         </div>
+
+        {/* Right */}
+        <button
+          onClick={() => scrollTo(activeIndex + 1)}
+          disabled={activeIndex === projects.length - 1}
+          className="absolute right-4 top-1/2 -translate-y-1/2 z-10 p-3 rounded-full bg-background/70 disabled:opacity-40"
+        >
+          <ChevronRight />
+        </button>
+      </div>
+
+      {/* Pagination */}
+      <div className="flex justify-center gap-2 mt-6">
+        {projects.map((_, i) => (
+          <button
+            key={i}
+            onClick={() => scrollTo(i)}
+            className={`h-1 w-5 rounded-full transition ${
+              i === activeIndex ? "bg-secondary" : "bg-primary"
+            }`}
+          />
+        ))}
       </div>
     </section>
   );

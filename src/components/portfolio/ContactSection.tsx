@@ -53,8 +53,8 @@ export default function ContactSection() {
     {
       icon: Mail,
       label: "Email",
-      value: "hardik.bandekar@email.com",
-      href: "mailto:hardik.bandekar@email.com",
+      value: "hardikhb01@gmail.com",
+      href: "mailto:hardikhb01@gmail.com",
     },
     {
       icon: Phone,
@@ -73,12 +73,12 @@ export default function ContactSection() {
     {
       icon: Linkedin,
       label: "LinkedIn",
-      href: "https://linkedin.com/in/hardikbandekar",
+      href: "https://www.linkedin.com/in/hardik-bandekar-087024234/",
     },
     {
       icon: Github,
       label: "GitHub",
-      href: "https://github.com/hardikbandekar",
+      href: "https://github.com/hardik-bandekar",
     },
   ];
 

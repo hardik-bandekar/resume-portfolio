@@ -1,40 +1,62 @@
-import { motion } from 'framer-motion';
-import { useInView } from 'framer-motion';
-import { useRef } from 'react';
-import { Award, Trophy, BookOpen, Users, Star, Medal } from 'lucide-react';
+import { motion } from "framer-motion";
+import { useInView } from "framer-motion";
+import { useRef } from "react";
+import { Award, Trophy, BookOpen, Users, Star, Medal } from "lucide-react";
 
 const achievements = [
   {
     icon: BookOpen,
-    title: 'IEEE Research Paper',
-    subtitle: 'CICT 2023',
-    description: 'Published research paper on "Fake Speech Detection Using Machine Learning" at the International Conference on Information and Communication Technology.',
-    color: 'from-primary to-accent',
-    link: '#',
+    title: "IEEE Research Paper",
+    subtitle: "ICAST 2022",
+    description:
+      'Published research paper on "AI-Driven Chatbot and Its Evolution" at the 5th International Conference on Advances in Science and Technology (ICAST).',
+    color: "from-primary to-accent",
+    link: "https://ieeexplore.ieee.org/document/10039515",
   },
   {
     icon: Trophy,
-    title: 'BPRD Competition Finalist',
-    subtitle: 'Top 5 Nationwide',
-    description: 'Selected among top 5 finalists in the Bureau of Police Research and Development website development competition.',
-    color: 'from-secondary to-neon-blue',
+    title: "BPRD Competition Finalist",
+    subtitle: "Top 5 Nationwide",
+    description:
+      "Selected among top 5 finalists in the Bureau of Police Research and Development website re-designing competition.",
+    color: "from-secondary to-neon-blue",
   },
   {
     icon: Medal,
-    title: 'Academic Excellence',
-    subtitle: 'CGPA 9.3',
-    description: 'Graduated with distinction in Computer Engineering from Xavier Institute of Engineering, Mumbai University.',
-    color: 'from-accent to-neon-cyan',
+    title: "Postman API Fundamentals",
+    subtitle: "Certified Student Expert",
+    description:
+      "Certified in Postman API Fundamentals with hands-on experience in API testing workflows, basic automation, request flows, and environment variables.",
+    color: "from-accent to-neon-cyan",
+    link: "https://badges.parchment.com/public/assertions/_fZ6OZ33Q0mVbkrJ-yFD1Q?identity__email=hardik.bandekar%40csinfocomm.com",
   },
 ];
 
 const extracurricular = [
-  { icon: Users, title: 'NSS Member', description: 'Active participant in National Service Scheme activities' },
-  { icon: Star, title: 'Creative Council', description: 'Member of college creative and cultural committee' },
-  { icon: Award, title: 'Drama Team', description: 'Core member of college dramatics team' },
+  {
+    icon: Users,
+    title: "NSS Member",
+    description: "Active participant in National Service Scheme activities",
+  },
+  {
+    icon: Star,
+    title: "Creative Council",
+    description: "Member of college creative and cultural committee",
+  },
+  {
+    icon: Award,
+    title: "Drama Team",
+    description: "Core member of college dramatics team",
+  },
 ];
 
-function AchievementCard({ achievement, index }: { achievement: typeof achievements[0]; index: number }) {
+function AchievementCard({
+  achievement,
+  index,
+}: {
+  achievement: (typeof achievements)[0];
+  index: number;
+}) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-50px" });
   const Icon = achievement.icon;
@@ -47,25 +69,72 @@ function AchievementCard({ achievement, index }: { achievement: typeof achieveme
       transition={{ duration: 0.6, delay: index * 0.2 }}
       className="relative group perspective-1000"
     >
-      <div className={`absolute inset-0 bg-gradient-to-r ${achievement.color} rounded-2xl opacity-0 group-hover:opacity-30 transition-opacity duration-500 blur-xl`} />
-      
-      <div className="relative glass rounded-2xl p-8 h-full transform transition-transform duration-300 group-hover:scale-[1.02]">
-        {/* Icon */}
-        <div className={`w-16 h-16 rounded-xl bg-gradient-to-r ${achievement.color} flex items-center justify-center mb-6 pulse-glow`}>
-          <Icon className="h-8 w-8 text-white" />
+      {/* Glow */}
+      <div
+        className={`absolute inset-0 bg-gradient-to-r ${achievement.color}
+        rounded-2xl opacity-0 group-hover:opacity-30
+        transition-opacity duration-500 blur-xl`}
+      />
+
+      <div
+        className="relative glass rounded-2xl p-8 h-full
+        transform transition-transform duration-300
+        group-hover:scale-[1.02]"
+      >
+        {/* Header Row */}
+        <div className="flex items-start gap-4 mb-6">
+          {/* Icon */}
+          <div
+            className={`w-16 h-16 shrink-0 rounded-xl bg-gradient-to-r ${achievement.color}
+            flex items-center justify-center pulse-glow`}
+          >
+            <Icon className="h-8 w-8 text-white" />
+          </div>
+
+          {/* Title + Subtitle */}
+          <div>
+            <h3 className="font-display text-xl font-bold text-foreground leading-tight">
+              {achievement.title}
+            </h3>
+            <p className="text-sm text-primary font-medium mt-1">
+              {achievement.subtitle}
+            </p>
+          </div>
         </div>
 
-        {/* Content */}
-        <h3 className="font-display text-xl font-bold text-foreground mb-1">
-          {achievement.title}
-        </h3>
-        <p className="text-sm text-primary font-medium mb-4">{achievement.subtitle}</p>
+        {/* Description */}
         <p className="text-muted-foreground leading-relaxed">
           {achievement.description}
         </p>
 
-        {/* Decorative corner */}
-        <div className={`absolute top-4 right-4 w-12 h-12 rounded-full bg-gradient-to-r ${achievement.color} opacity-10`} />
+        {/* CTA ONLY */}
+        {achievement.link && (
+          <>
+            {achievement.title.includes("IEEE") && (
+              <a
+                href={achievement.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block mt-4 text-sm font-medium text-primary
+                  hover:underline underline-offset-4"
+              >
+                View Paper →
+              </a>
+            )}
+
+            {achievement.title.includes("Postman") && (
+              <a
+                href={achievement.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block mt-4 text-sm font-medium text-primary
+                  hover:underline underline-offset-4"
+              >
+                View Credential →
+              </a>
+            )}
+          </>
+        )}
       </div>
     </motion.div>
   );
@@ -86,21 +155,25 @@ export default function AchievementsSection() {
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-10"
         >
           <h2 className="font-display text-4xl md:text-5xl font-bold mb-4">
             Achievements & <span className="gradient-text">Recognition</span>
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            Milestones and accolades that mark my professional and academic journey
+            Milestones that mark my professional and academic journey
           </p>
           <div className="w-24 h-1 bg-gradient-to-r from-primary via-accent to-secondary mx-auto rounded-full mt-4" />
         </motion.div>
 
         {/* Main achievements */}
-        <div className="grid md:grid-cols-3 gap-8 mb-16">
+        <div className="grid md:grid-cols-3 gap-6 mb-10">
           {achievements.map((achievement, index) => (
-            <AchievementCard key={achievement.title} achievement={achievement} index={index} />
+            <AchievementCard
+              key={achievement.title}
+              achievement={achievement}
+              index={index}
+            />
           ))}
         </div>
 
@@ -121,11 +194,15 @@ export default function AchievementsSection() {
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={isInView ? { opacity: 1, scale: 1 } : {}}
                 transition={{ duration: 0.5, delay: 0.8 + index * 0.1 }}
-                className="glass rounded-xl p-6 text-center hover:neon-border transition-all duration-300"
+                className="glass rounded-xl p-6 text-center transition-all duration-300 hover:shadow-[0_0_30px_rgba(99,102,241,0.35)] hover:-translate-y-1 hover:neon-border"
               >
                 <item.icon className="h-8 w-8 mx-auto mb-3 text-secondary" />
-                <h4 className="font-medium text-foreground mb-1">{item.title}</h4>
-                <p className="text-sm text-muted-foreground">{item.description}</p>
+                <h4 className="font-medium text-foreground mb-1">
+                  {item.title}
+                </h4>
+                <p className="text-sm text-muted-foreground">
+                  {item.description}
+                </p>
               </motion.div>
             ))}
           </div>

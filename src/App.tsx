@@ -19,7 +19,7 @@ function App() {
       <TimelineSection />
       <ProjectsSection />
       <AchievementsSection />
-      <ResumeSection />
+      {/* <ResumeSection /> */}
       <ContactSection />
       <Footer />
     </div>
