@@ -5,24 +5,24 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs";
 
 const technicalSkills = [
   { name: "C#", level: 90 },
-  { name: "ASP.NET MVC", level: 85 },
+  { name: "ASP.NET MVC", level: 95 },
   { name: "React.js", level: 85 },
-  { name: "Next.js", level: 80 },
+  { name: "Next.js", level: 85 },
   { name: "TypeScript", level: 80 },
-  { name: "JavaScript", level: 90 },
+  { name: "JavaScript", level: 82 },
   { name: "HTML5 / CSS3", level: 95 },
-  { name: "SQL Server", level: 85 },
-  { name: "Entity Framework", level: 80 },
-  { name: "REST APIs", level: 85 },
+  { name: "SQL Server", level: 80 },
+  { name: "Entity Framework", level: 75 },
+  { name: "REST APIs", level: 90 },
 ];
 
 const hardSkills = [
   { name: "Problem Solving", level: 90 },
-  { name: "Data Structures", level: 85 },
+  { name: "Data Structures", level: 80 },
   { name: "System Design", level: 75 },
   { name: "Database Design", level: 80 },
   { name: "Git / Version Control", level: 85 },
-  { name: "Agile / Scrum", level: 80 },
+  { name: "Agile / Scrum", level: 70 },
 ];
 
 const softSkills = [
@@ -30,7 +30,7 @@ const softSkills = [
   { name: "Team Collaboration", level: 90 },
   { name: "Time Management", level: 85 },
   { name: "Adaptability", level: 90 },
-  { name: "Leadership", level: 75 },
+  { name: "Leadership", level: 80 },
   { name: "Critical Thinking", level: 85 },
 ];
 
@@ -81,60 +81,74 @@ function CircularSkill({
   delay: number;
 }) {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-50px" });
-  const circumference = 2 * Math.PI * 40;
-  const strokeDashoffset = circumference - (level / 100) * circumference;
+  const isInView = useInView(ref, { once: true });
+
+  const radius = 40;
+  const circumference = 2 * Math.PI * radius;
+  const offset = circumference - (level / 100) * circumference;
 
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, scale: 0.8 }}
+      initial={{ opacity: 0, scale: 0.9 }}
       animate={isInView ? { opacity: 1, scale: 1 } : {}}
-      transition={{ duration: 0.5, delay }}
-      className="flex flex-col items-center gap-2"
+      transition={{ duration: 0.4, delay }}
+      className="flex flex-col items-center gap-3"
     >
       <div className="relative w-24 h-24">
-        <svg className="w-24 h-24 -rotate-90" viewBox="0 0 100 100">
-          {/* Background circle */}
+        <svg className="w-full h-full -rotate-90" viewBox="0 0 100 100">
+          {/* background ring */}
           <circle
             cx="50"
             cy="50"
-            r="40"
+            r={radius}
             fill="none"
-            stroke="hsl(var(--muted))"
+            stroke="#1f2937"
             strokeWidth="8"
           />
-          {/* Progress circle */}
+
+          {/* progress ring */}
           <motion.circle
             cx="50"
             cy="50"
-            r="40"
+            r={radius}
             fill="none"
-            stroke="url(#gradient)"
+            stroke="url(#skillGradient)"
             strokeWidth="8"
             strokeLinecap="round"
             strokeDasharray={circumference}
             initial={{ strokeDashoffset: circumference }}
             animate={
               isInView
-                ? { strokeDashoffset }
+                ? { strokeDashoffset: offset }
                 : { strokeDashoffset: circumference }
             }
-            transition={{ duration: 1.5, delay: delay + 0.2, ease: "easeOut" }}
+            transition={{ duration: 1.2, delay: delay + 0.2 }}
           />
+
+          {/* gradient definition */}
           <defs>
-            <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="hsl(var(--primary))" />
-              <stop offset="50%" stopColor="hsl(var(--accent))" />
-              <stop offset="100%" stopColor="hsl(var(--secondary))" />
+            <linearGradient
+              id="skillGradient"
+              x1="0%"
+              y1="0%"
+              x2="100%"
+              y2="0%"
+            >
+              <stop offset="0%" stopColor="#8b5cf6" />
+              <stop offset="50%" stopColor="#22d3ee" />
+              <stop offset="100%" stopColor="#3b82f6" />
             </linearGradient>
           </defs>
         </svg>
+
+        {/* center text */}
         <div className="absolute inset-0 flex items-center justify-center">
-          <span className="text-lg font-bold text-foreground">{level}%</span>
+          <span className="text-lg font-bold text-white">{level}%</span>
         </div>
       </div>
-      <span className="text-sm text-center text-muted-foreground">{name}</span>
+
+      <span className="text-sm text-muted-foreground text-center">{name}</span>
     </motion.div>
   );
 }

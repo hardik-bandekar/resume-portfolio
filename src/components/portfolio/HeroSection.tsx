@@ -9,8 +9,9 @@ const Scene3D = lazy(() => import("../ui/scene3D"));
 export default function HeroSection() {
   const roles = [
     "Full-Stack Developer",
-    "React.js Expert",
-    "ASP.NET Specialist",
+    "React.js Developer",
+    "ASP.NET MVC Specialist",
+    "API & Database Engineer",
     "Problem Solver",
   ];
 
@@ -44,7 +45,7 @@ export default function HeroSection() {
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
-            className="text-secondary font-medium tracking-widest uppercase text-sm md:text-base"
+            className="text-secondary font-medium tracking-widest uppercase text-md md:text-base"
           >
             Hello, I'm
           </motion.p>

@@ -110,7 +110,7 @@ function ProjectCard({
               <span>{project.client}</span>
             </div>
           </div>
-          <div className="flex gap-2">
+          {/* <div className="flex gap-2">
             <Button
               size="icon"
               variant="ghost"
@@ -125,7 +125,7 @@ function ProjectCard({
             >
               <ExternalLink className="h-4 w-4" />
             </Button>
-          </div>
+          </div> */}
         </div>
 
         {/* Role badge */}

@@ -15,6 +15,15 @@ export default function AboutSection() {
     { icon: MapPin, label: "Location", value: "Mumbai, IN" },
   ];
 
+  const skillBadges = [
+    { label: "React.js", className: "-top-4 -right-4 text-secondary" },
+    { label: "Next.js", className: "top-10 -left-8 text-primary" },
+    { label: "TypeScript", className: "top-1/2 -right-14 text-accent" },
+    { label: "ASP.NET MVC", className: "-bottom-4 left-6 text-primary" },
+    { label: ".NET Framework", className: "bottom-16 -left-10 text-secondary" },
+    { label: "SQL Server", className: "bottom-4 right-10 text-accent" },
+  ];
+
   return (
     <section id="about" className="py-24 relative overflow-hidden">
       {/* Background decoration */}
@@ -48,7 +57,7 @@ export default function AboutSection() {
               <div className="absolute inset-2 rounded-full bg-background" />
 
               {/* Avatar placeholder with initials */}
-              <div className="absolute inset-4 rounded-full bg-gradient-to-br from-card to-muted flex items-center justify-center border border-border">
+              <div className="absolute inset-2 rounded-full bg-gradient-to-br from-card to-muted flex items-center justify-center border border-border">
                 <span className="font-display text-6xl md:text-8xl font-bold gradient-text">
                   HB
                 </span>
@@ -56,21 +65,132 @@ export default function AboutSection() {
 
               {/* Floating badges */}
               <motion.div
-                animate={{ y: [0, -10, 0] }}
-                transition={{ duration: 3, repeat: Infinity }}
-                className="absolute -top-4 -right-4 glass px-4 py-2 rounded-full"
+                animate={{ y: [0, -6, 0] }}
+                transition={{ duration: 3.2, repeat: Infinity }}
+                className="absolute -top-10 left-10 -translate-x-1/2 glass px-4 py-2 rounded-full"
+              >
+                <span className="text-sm font-medium text-accent">
+                  TypeScript
+                </span>
+              </motion.div>
+
+              <motion.div
+                animate={{ y: [0, -6, 0] }}
+                transition={{ duration: 3, repeat: Infinity, delay: 0.2 }}
+                className="absolute -top-20 right-6 glass px-4 py-2 rounded-full"
               >
                 <span className="text-sm font-medium text-secondary">
                   React.js
                 </span>
               </motion.div>
+
               <motion.div
-                animate={{ y: [0, 10, 0] }}
-                transition={{ duration: 3.5, repeat: Infinity, delay: 0.5 }}
-                className="absolute -bottom-4 -left-4 glass px-4 py-2 rounded-full"
+                animate={{ y: [0, 6, 0] }}
+                transition={{ duration: 3.1, repeat: Infinity, delay: 0.4 }}
+                className="absolute -top-6 -left-20 glass px-4 py-2 rounded-full"
               >
                 <span className="text-sm font-medium text-primary">
-                  ASP.NET
+                  Next.js
+                </span>
+              </motion.div>
+
+              <motion.div
+                animate={{ y: [0, 6, 0] }}
+                transition={{ duration: 3.1, repeat: Infinity, delay: 0.4 }}
+                className="absolute -left-40 top-10 glass px-4 py-2 rounded-full"
+              >
+                <span className="text-sm font-medium text-primary">IIS</span>
+              </motion.div>
+
+              <motion.div
+                animate={{ y: [0, -6, 0] }}
+                transition={{ duration: 3.4, repeat: Infinity }}
+                className="absolute top-20 right-[-10rem] glass px-4 py-2 rounded-full"
+              >
+                <span className="text-sm font-medium text-secondary">
+                  Swagger
+                </span>
+              </motion.div>
+
+              {/* Genesys Cloud – right center */}
+              <motion.div
+                animate={{ y: [0, 6, 0] }}
+                transition={{ duration: 3.6, repeat: Infinity, delay: 0.6 }}
+                className="absolute top-1/2 -translate-y-1/2 right-[-6.5rem] glass px-4 py-2 rounded-full"
+              >
+                <span className="text-sm font-medium text-secondary">
+                  Genesys Cloud
+                </span>
+              </motion.div>
+
+              {/* REST APIs – lower right */}
+              <motion.div
+                animate={{ y: [0, -6, 0] }}
+                transition={{ duration: 3.8, repeat: Infinity, delay: 0.8 }}
+                className="absolute bottom-22 right-[-4rem] glass px-4 py-2 rounded-full"
+              >
+                <span className="text-sm font-medium text-accent">
+                  REST APIs
+                </span>
+              </motion.div>
+
+              <motion.div
+                animate={{ y: [0, 6, 0] }}
+                transition={{ duration: 4, repeat: Infinity, delay: 1 }}
+                className="absolute bottom-3 right-[-2.5rem] glass px-4 py-2 rounded-full"
+              >
+                <span className="text-sm font-medium text-accent">
+                  Tailwind CSS
+                </span>
+              </motion.div>
+
+              <motion.div
+                animate={{ y: [0, 6, 0] }}
+                transition={{ duration: 3.3, repeat: Infinity }}
+                className="absolute top-24 -left-10 glass px-4 py-2 rounded-full"
+              >
+                <span className="text-sm font-medium text-primary">
+                  Postman
+                </span>
+              </motion.div>
+
+              <motion.div
+                animate={{ y: [0, -6, 0] }}
+                transition={{ duration: 3.5, repeat: Infinity, delay: 0.5 }}
+                className="absolute top-2/3 -translate-y-1/2 -left-40 glass px-4 py-2 rounded-full"
+              >
+                <span className="text-sm font-medium text-secondary">
+                  .NET Framework
+                </span>
+              </motion.div>
+
+              <motion.div
+                animate={{ y: [0, 6, 0] }}
+                transition={{ duration: 3.7, repeat: Infinity, delay: 0.7 }}
+                className="absolute bottom-10 -left-10 glass px-4 py-2 rounded-full"
+              >
+                <span className="text-sm font-medium text-primary">
+                  ASP.NET MVC
+                </span>
+              </motion.div>
+
+              <motion.div
+                animate={{ y: [0, 6, 0] }}
+                transition={{ duration: 4.1, repeat: Infinity }}
+                className="absolute -bottom-20 left-1/2 -translate-x-1/2 glass px-4 py-2 rounded-full"
+              >
+                <span className="text-sm font-medium text-accent">
+                  SQL Server
+                </span>
+              </motion.div>
+
+              <motion.div
+                animate={{ y: [0, -6, 0] }}
+                transition={{ duration: 4.3, repeat: Infinity, delay: 0.9 }}
+                className="absolute -bottom-10 right-[14rem] glass px-4 py-2 rounded-full"
+              >
+                <span className="text-sm font-medium text-primary">
+                  Bootstrap
                 </span>
               </motion.div>
             </div>
@@ -111,7 +231,7 @@ export default function AboutSection() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={isInView ? { opacity: 1, y: 0 } : {}}
                   transition={{ duration: 0.5, delay: 0.6 + index * 0.1 }}
-                  className="glass rounded-xl p-4 text-center hover:neon-border transition-all duration-300"
+                  className="glass neon-hover rounded-xl p-4 text-center transition-all duration-300"
                 >
                   <item.icon className="h-6 w-6 mx-auto mb-2 text-primary" />
                   <div className="text-xs text-muted-foreground uppercase tracking-wider">
@@ -138,13 +258,24 @@ export default function AboutSection() {
                 </span>
               </div>
               <div className="flex flex-wrap gap-2">
-                {languages.map((lang) => (
-                  <span
+                {languages.map((lang, index) => (
+                  <motion.span
                     key={lang}
-                    className="px-3 py-1 text-sm bg-muted rounded-full text-muted-foreground hover:text-foreground hover:bg-primary/10 transition-colors"
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={isInView ? { opacity: 1, scale: 1 } : {}}
+                    transition={{ duration: 0.3, delay: 1 + index * 0.1 }}
+                    className="
+                      glass px-3 py-1.5 text-sm rounded-full
+                      text-muted-foreground
+                      border border-border
+                      hover:text-foreground
+                      hover:border-primary/60
+                      hover:shadow-[0_0_12px_rgba(99,102,241,0.4)]
+                      transition-all duration-300
+                    "
                   >
                     {lang}
-                  </span>
+                  </motion.span>
                 ))}
               </div>
             </motion.div>

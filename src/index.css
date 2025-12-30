@@ -60,3 +60,14 @@ body {
 .animate-spin-slow {
   animation: spin-slow 12s linear infinite;
 }
+
+.neon-hover {
+  border: 1px solid rgba(99, 102, 241, 0.4); /* indigo glow */
+  box-shadow: 0 0 0 transparent;
+}
+
+.neon-hover:hover {
+  border-color: rgba(99, 102, 241, 0.9);
+  box-shadow: 0 0 8px rgba(99, 102, 241, 0.6), 0 0 20px rgba(99, 102, 241, 0.4);
+  transform: translateY(-2px);
+}
